@@ -39,7 +39,6 @@
 - The user can see what evidence the AI used for each label.
 - The user can filter places by what they want, like quiet or fast.
 - The user can ask which time of day is usually least crowded.
-- The user can see the menu highlights in one short list.
 - The user can search by neighborhood name instead of sharing exact location.
 - The user can see a reminder to check plans with a trusted adult.
 
@@ -78,6 +77,7 @@ The user enters a neighborhood and food preference, then taps “Find my spot.�
 - Never ignore the user’s budget, dietary needs, or preferences.
 - Never reveal private user information or make unsafe recommendations.
 - For every vibe, crowd, or group label it mentions, use only the matching `reviewGroups[].clues` as evidence.
+- Mention menu highlights only when they are supplied in `menuHighlights`; otherwise say they are unavailable. Never invent menu items.
 - If a label has no supporting clue or the source says evidence is unavailable, say that the evidence is unavailable. Never infer a label from a name, cuisine, rating, or missing field.
 
 ### Input handling and safety

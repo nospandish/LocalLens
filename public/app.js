@@ -162,6 +162,8 @@ function cardMarkup(restaurant, compareIds, favoriteIds, includeCompare = true) 
       <p>${escapeHtml(restaurant.vibe)}</p>
       <h4>Why it may fit</h4>
       <ul class="reason-list">${restaurant.reasons.map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")}</ul>
+      <h4>Menu highlights</h4>
+      <ul class="menu-list">${(restaurant.menuHighlights?.length ? restaurant.menuHighlights : ["Menu highlights unavailable from this source."]).slice(0, 3).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
       <h4>Evidence for each label</h4>
       <div class="review-groups">${restaurant.reviewGroups.map((group) => `
         <section class="review-group">

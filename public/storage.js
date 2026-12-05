@@ -14,6 +14,7 @@ const sampleRestaurants = [
     keywords: ["comfort", "bowl", "vegetarian", "quiet", "conversation"],
     neighborhoods: ["maple neighborhood", "northside"],
     reasons: ["Soft lighting and booth seating", "A flexible menu for different tastes"],
+    menuHighlights: ["Roasted veggie bowl", "Ginger chicken bowl", "Build-your-own toppings"],
     reviews: [
       "Demo review clue: people mention a relaxed room.",
       "Demo review clue: groups like the roomy tables.",
@@ -36,6 +37,7 @@ const sampleRestaurants = [
     keywords: ["tacos", "mexican", "fast", "lively", "street food"],
     neighborhoods: ["maple neighborhood", "downtown"],
     reasons: ["Fast counter service", "A social room that works for a group"],
+    menuHighlights: ["Street tacos", "Chips with salsa", "Agua fresca"],
     reviews: [
       "Demo review clue: people describe a busy, cheerful room.",
       "Demo review clue: the line can make it feel lively.",
@@ -58,6 +60,7 @@ const sampleRestaurants = [
     keywords: ["seasonal", "dinner", "vegetarian", "quiet", "date night"],
     neighborhoods: ["maple neighborhood", "riverside"],
     reasons: ["Lower music and smaller tables", "Good choice when conversation matters"],
+    menuHighlights: ["Seasonal grain plate", "Citrus salmon", "Shared small plates"],
     reviews: [
       "Demo review clue: people mention a peaceful atmosphere.",
       "Demo review clue: dinner hours can fill up quickly.",
@@ -79,11 +82,12 @@ function defaultState() {
 }
 
 function normalizeRestaurant(restaurant) {
-  if (Array.isArray(restaurant.reviewGroups)) return restaurant;
-  const clues = Array.isArray(restaurant.reviews) ? restaurant.reviews : [];
+  const normalized = { ...restaurant, menuHighlights: Array.isArray(restaurant.menuHighlights) ? restaurant.menuHighlights : [] };
+  if (Array.isArray(normalized.reviewGroups)) return normalized;
+  const clues = Array.isArray(normalized.reviews) ? normalized.reviews : [];
   return {
-    ...restaurant,
-    reviewGroups: (restaurant.labels || []).map((label, index) => ({
+    ...normalized,
+    reviewGroups: (normalized.labels || []).map((label, index) => ({
       label,
       clues: clues[index] ? [String(clues[index]).replace(/^Demo review clue:\s*/i, "")] : [],
     })).filter((group) => group.clues.length > 0),

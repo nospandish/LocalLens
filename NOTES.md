@@ -42,6 +42,7 @@
 - Added visible evidence under each label and instructed the AI to use only the matching `reviewGroups[].clues`; unavailable evidence stays clearly unavailable.
 - Added a per-card collection details panel. Live place fields show when they were collected; unavailable fields and made-up demo fields are labeled clearly instead of receiving invented timestamps.
 - Added phone-local favorites: users can save and remove places, and saved cards remain available after a search or page refresh in that browser. Favorites are not synced to other devices.
+- Added a short menu highlights list: demo cards use clearly labeled made-up highlights, while live sources show unavailable when no menu is returned.
 - Demo restaurant cards now reorder based on the neighborhood, food, budget, group size, and optional restaurant name entered in the form.
 - If the local AI message appears, fill in `KEYGEN_URL` and `KEYGEN_TOKEN` in `.env` and restart `node server.js`; on Vercel, add those two variables in Project Settings and redeploy. Request failures include a safe user message and a separate fix that is logged by the server.
 
@@ -51,7 +52,6 @@ Saves on this computer only for now.
 
 - The user can filter places by what they want, like quiet or fast.
 - The user can ask which time of day is usually least crowded.
-- The user can see the menu highlights in one short list.
 - The user can search by neighborhood name instead of sharing exact location.
 - The user can see a reminder to check plans with a trusted adult.
 - The user can save favorite places on their phone.
