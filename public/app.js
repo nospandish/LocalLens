@@ -184,8 +184,8 @@ function renderCards(restaurants = rankRestaurants(state.preferences)) {
 function renderFavorites() {
   const favorites = state.favorites;
   elements.favoritesMessage.textContent = favorites.length
-    ? "These favorites are saved only in this phone’s browser."
-    : "Save a place to see it here later.";
+    ? "These favorites are saved only in this phone’s browser and are not synced to other devices."
+    : "Save a place to see it later on this phone and browser.";
   elements.favoritesGrid.innerHTML = favorites
     .map((restaurant) => cardMarkup(restaurant, state.compareIds, favorites.map((favorite) => favorite.id), false))
     .join("");
