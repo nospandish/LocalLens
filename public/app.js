@@ -13,6 +13,9 @@ const elements = {
   formMessage: document.querySelector("#formMessage"),
   summary: document.querySelector("#aiSummary"),
   results: document.querySelector("#resultsGrid"),
+  favoritesPanel: document.querySelector("#favoritesPanel"),
+  favoritesMessage: document.querySelector("#favoritesMessage"),
+  favoritesGrid: document.querySelector("#favoritesGrid"),
   matchMessage: document.querySelector("#matchMessage"),
   dataLabel: document.querySelector("#dataLabel"),
   compareSection: document.querySelector("#compareSection"),
@@ -140,8 +143,9 @@ function renderMatchMessage(preferences, isLive = false, fetchedAt = "", source 
     : `Demo matches for ${preferences.neighborhood} · ${preferences.food}${restaurantPart} · budget ${preferences.budget} · group size ${preferences.groupSize}.`;
 }
 
-function cardMarkup(restaurant, compareIds) {
+function cardMarkup(restaurant, compareIds, favoriteIds, includeCompare = true) {
   const checked = compareIds.includes(restaurant.id) ? "checked" : "";
+  const isFavorite = favoriteIds.includes(restaurant.id);
   return `
     <article class="restaurant-card">
       <div class="restaurant-top">
@@ -167,12 +171,24 @@ function cardMarkup(restaurant, compareIds) {
         </section>`).join("")}</div>
       ${restaurant.sourceUrl ? `<a class="source-link" href="${escapeHtml(restaurant.sourceUrl)}" target="_blank" rel="noreferrer">View on ${escapeHtml(restaurant.sourceName || "source map")} ↗</a>` : ""}
       ${restaurant.isLive ? `<a class="source-link live-check-link" href="${escapeHtml(googleMapsSearchUrl(restaurant))}" target="_blank" rel="noreferrer">Check live crowd, reviews & hours in Google Maps ↗</a>` : ""}
-      <label class="compare-toggle"><input type="checkbox" data-compare-id="${escapeHtml(restaurant.id)}" ${checked}> Compare this place</label>
+      <button class="favorite-toggle" type="button" data-favorite-id="${escapeHtml(restaurant.id)}" aria-pressed="${isFavorite}">${isFavorite ? "★ Saved favorite" : "☆ Save favorite"}</button>
+      ${includeCompare ? `<label class="compare-toggle"><input type="checkbox" data-compare-id="${escapeHtml(restaurant.id)}" ${checked}> Compare this place</label>` : ""}
     </article>`;
 }
 
 function renderCards(restaurants = rankRestaurants(state.preferences)) {
-  elements.results.innerHTML = restaurants.map((restaurant) => cardMarkup(restaurant, state.compareIds)).join("");
+  const favoriteIds = state.favorites.map((restaurant) => restaurant.id);
+  elements.results.innerHTML = restaurants.map((restaurant) => cardMarkup(restaurant, state.compareIds, favoriteIds)).join("");
+}
+
+function renderFavorites() {
+  const favorites = state.favorites;
+  elements.favoritesMessage.textContent = favorites.length
+    ? "These favorites are saved only in this phone’s browser."
+    : "Save a place to see it here later.";
+  elements.favoritesGrid.innerHTML = favorites
+    .map((restaurant) => cardMarkup(restaurant, state.compareIds, favorites.map((favorite) => favorite.id), false))
+    .join("");
 }
 
 function renderCompare(restaurants = rankRestaurants(state.preferences)) {
@@ -290,9 +306,30 @@ elements.results.addEventListener("change", (event) => {
   renderCompare();
 });
 
+function toggleFavorite(event) {
+  const button = event.target.closest("[data-favorite-id]");
+  if (!button) return;
+  const id = button.dataset.favoriteId;
+  const existingIndex = state.favorites.findIndex((restaurant) => restaurant.id === id);
+  if (existingIndex >= 0) {
+    state.favorites.splice(existingIndex, 1);
+  } else {
+    const restaurant = state.restaurants.find((candidate) => candidate.id === id);
+    if (!restaurant) return;
+    state.favorites.push(restaurant);
+  }
+  saveState(state);
+  renderCards();
+  renderFavorites();
+}
+
+elements.results.addEventListener("click", toggleFavorite);
+elements.favoritesGrid.addEventListener("click", toggleFavorite);
+
 setFormFromState();
 renderMatchMessage(state.preferences);
 renderCards();
+renderFavorites();
 renderCompare();
 
 // Keep a tiny reset hook handy for a student demo without adding another UI control.
@@ -301,6 +338,7 @@ window.resetLocalLensDemo = () => {
   setFormFromState();
   renderMatchMessage(state.preferences);
   renderCards();
+  renderFavorites();
   renderCompare();
   renderSummary("Tell LocalLens your neighborhood and craving to get a short, careful recommendation.");
 };

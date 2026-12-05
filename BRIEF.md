@@ -42,7 +42,6 @@
 - The user can see the menu highlights in one short list.
 - The user can search by neighborhood name instead of sharing exact location.
 - The user can see a reminder to check plans with a trusted adult.
-- The user can save favorite places on their phone.
 
 ## My AI’s instructions
 

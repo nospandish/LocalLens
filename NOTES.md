@@ -41,6 +41,7 @@
 - Added AI input-handling rules for missing details, vague or unclear restaurant requests, off-topic questions, and unsafe requests.
 - Added visible evidence under each label and instructed the AI to use only the matching `reviewGroups[].clues`; unavailable evidence stays clearly unavailable.
 - Added a per-card collection details panel. Live place fields show when they were collected; unavailable fields and made-up demo fields are labeled clearly instead of receiving invented timestamps.
+- Added phone-local favorites: users can save and remove places, and saved cards remain available after a search or page refresh in that browser.
 - Demo restaurant cards now reorder based on the neighborhood, food, budget, group size, and optional restaurant name entered in the form.
 - If the local AI message appears, fill in `KEYGEN_URL` and `KEYGEN_TOKEN` in `.env` and restart `node server.js`; on Vercel, add those two variables in Project Settings and redeploy. Request failures include a safe user message and a separate fix that is logged by the server.
 

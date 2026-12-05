@@ -73,6 +73,7 @@ function defaultState() {
   return {
     preferences: { neighborhood: "Maple neighborhood", food: "something comforting", restaurant: "", budget: "Any", groupSize: "2" },
     compareIds: [],
+    favorites: [],
     restaurants: sampleRestaurants,
   };
 }
@@ -96,6 +97,7 @@ export function loadState() {
       ...defaultState(),
       ...saved,
       restaurants: (Array.isArray(saved?.restaurants) ? saved.restaurants : sampleRestaurants).map(normalizeRestaurant),
+      favorites: (Array.isArray(saved?.favorites) ? saved.favorites : []).map(normalizeRestaurant),
     };
   } catch {
     return defaultState();
@@ -106,6 +108,7 @@ export function saveState(state) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     preferences: state.preferences,
     compareIds: state.compareIds,
+    favorites: state.favorites,
     restaurants: state.restaurants,
   }));
 }
