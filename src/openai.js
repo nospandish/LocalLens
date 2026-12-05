@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { getKey, toKeygenErrorBody } from "./keygen.js";
 
-export const defaultModel = "gpt-6-luna";
+export const defaultModel = "gpt-5.6-luna";
 export const friendlyAiError = "I couldn’t reach the AI right now.";
 
 function errorBody(message, fix) {
